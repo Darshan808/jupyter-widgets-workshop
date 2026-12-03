@@ -1,6 +1,6 @@
 # Jupyter widgets workshop: SciPy India 2026
 # Install:  python -m pip install -r requirements.txt
-# Python 3.10 or newer. Tested versions: tools/tested-versions.txt
+# Python 3.11 or newer (Lonboard needs 3.11). Tested versions: tools/tested-versions.txt
 
 # Core: every module
 jupyterlab>=4.2

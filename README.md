@@ -13,7 +13,7 @@ and package a widget so others can `pip install` it.
 
 ## Before the workshop (10 minutes, please do this at home)
 
-You need a laptop with **Python 3.10 or newer** (Windows, macOS, or Linux).
+You need a laptop with **Python 3.11 or newer** (Windows, macOS, or Linux).
 
 ### Option A: pip (recommended)
 

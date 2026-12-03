@@ -1,0 +1,90 @@
+/* JupyterLab theme variables, with fallbacks for other hosts. Prefix: "pp-". */
+.pp-root {
+  --pp-fg: var(--jp-ui-font-color1, #1f1f1f);
+  --pp-muted: var(--jp-ui-font-color2, #616161);
+  --pp-border: var(--jp-border-color2, #dcdcdc);
+  --pp-grid: var(--jp-border-color3, #eeeeee);
+  --pp-surface: var(--jp-layout-color1, #ffffff);
+  --pp-surface-2: var(--jp-layout-color2, #f2f2f2);
+  --pp-accent: var(--jp-brand-color1, #1976d2);
+  --pp-peak: var(--jp-error-color1, #d32f2f);
+  font-family: var(--jp-ui-font-family, system-ui, sans-serif);
+  font-size: var(--jp-ui-font-size1, 13px);
+  color: var(--pp-fg);
+}
+
+.pp-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.pp-btn {
+  font: inherit;
+  color: inherit;
+  padding: 3px 10px;
+  border: 1px solid var(--pp-border);
+  border-radius: 4px;
+  background: var(--pp-surface-2);
+  cursor: pointer;
+}
+.pp-btn:hover { border-color: var(--pp-accent); }
+.pp-btn:focus-visible,
+.pp-remove:focus-visible {
+  outline: 2px solid var(--pp-accent);
+  outline-offset: 1px;
+}
+
+.pp-status {
+  margin-left: auto;
+  color: var(--pp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.pp-stage {
+  overflow: hidden;
+  border: 1px solid var(--pp-border);
+  border-radius: 6px;
+  background: var(--pp-surface);
+}
+
+.pp-canvas {
+  display: block;
+  touch-action: none;
+}
+
+.pp-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.pp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 2px 1px 8px;
+  border: 1px solid var(--pp-border);
+  border-radius: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pp-remove {
+  font: inherit;
+  color: var(--pp-muted);
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  cursor: pointer;
+}
+.pp-remove:hover { background: var(--pp-surface-2); color: var(--pp-fg); }
+
+.pp-help {
+  margin-top: 4px;
+  color: var(--pp-muted);
+}

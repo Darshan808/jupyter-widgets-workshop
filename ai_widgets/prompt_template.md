@@ -48,9 +48,9 @@ widget, and one that reads the result back in Python.
 
 ## After you get the code
 
-1. Save the three files into `my_widgets/<name>/` (create it with
-   `workshop.scaffold.new_widget("<name>")`, then replace the files).
-2. Run the two test cells. Open the browser console (F12) and look for errors.
-3. Review the code with `ai/review_checklist.md` before you trust it.
-4. If something is wrong, paste the error message and the checklist item back
-   to the assistant and ask it to fix only that problem.
+1. Create the folder with `workshop.scaffold.new_widget("<name>")`, then replace
+   the three files in `my_widgets/<name>/` with the answer.
+2. Run the two test cells. If the widget does not show, open the browser
+   console (F12) and look for a red error.
+3. If something is wrong, paste the error message back to the assistant and ask
+   it to fix only that problem.

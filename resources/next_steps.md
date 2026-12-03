@@ -4,8 +4,7 @@
 
 - **Static HTML:** `jupyter nbconvert --execute --to html notebook.ipynb`.
   Executing embeds the widget state, so widgets render in the HTML file.
-  Links made with `widgets.jslink` keep working; Python callbacks do not
-  (there is no kernel).
+  Python callbacks (`observe`) do not run, because there is no kernel.
 - **Documentation sites:** the
   [MyST anywidget static export](https://developmentseed.org/myst-anywidget-static-export/)
   turns anywidget outputs into kernel-free interactive widgets, including binary data.

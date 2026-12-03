@@ -12,6 +12,7 @@ dependencies:
   - ipykernel
   - numpy
   - pandas
+  - scipy
   - scikit-learn
   - matplotlib
   - geopandas

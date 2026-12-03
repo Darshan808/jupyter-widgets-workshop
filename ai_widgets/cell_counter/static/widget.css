@@ -1,0 +1,79 @@
+/* JupyterLab theme variables, with fallbacks for other hosts. Prefix: "cc-". */
+.cc-root {
+  --cc-fg: var(--jp-ui-font-color1, #1f1f1f);
+  --cc-muted: var(--jp-ui-font-color2, #616161);
+  --cc-border: var(--jp-border-color2, #dcdcdc);
+  --cc-surface-2: var(--jp-layout-color2, #f2f2f2);
+  --cc-accent: var(--jp-brand-color1, #1976d2);
+  font-family: var(--jp-ui-font-family, system-ui, sans-serif);
+  font-size: var(--jp-ui-font-size1, 13px);
+  color: var(--cc-fg);
+}
+
+.cc-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.cc-labels { display: flex; flex-wrap: wrap; gap: 4px; }
+
+.cc-btn,
+.cc-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: inherit;
+  color: inherit;
+  padding: 3px 10px;
+  border: 1px solid var(--cc-border);
+  border-radius: 4px;
+  background: var(--cc-surface-2);
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+.cc-btn:hover,
+.cc-label:hover { border-color: var(--cc-accent); }
+.cc-label[aria-pressed="true"] {
+  border-color: var(--cc-accent);
+  box-shadow: inset 0 -2px 0 var(--cc-accent);
+}
+.cc-btn:focus-visible,
+.cc-label:focus-visible,
+.cc-canvas:focus-visible {
+  outline: 2px solid var(--cc-accent);
+  outline-offset: 1px;
+}
+
+.cc-swatch {
+  width: 10px;
+  height: 10px;
+  flex: none;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4);
+}
+
+.cc-status {
+  margin-left: auto;
+  color: var(--cc-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.cc-stage {
+  overflow: hidden;
+  border: 1px solid var(--cc-border);
+  border-radius: 6px;
+  background: #000;
+}
+
+.cc-canvas {
+  display: block;
+  touch-action: none;
+}
+
+.cc-help {
+  margin-top: 4px;
+  color: var(--cc-muted);
+}

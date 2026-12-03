@@ -1,4 +1,8 @@
-"""Execute every notebook (exercises and solutions) and report failures.
+"""Execute every notebook and its exercise solutions, and report failures.
+
+Each exercise cell runs first as participants see it (with its TODOs). Right
+after it, the code from its "Show solution" cell runs too, so the cells that
+follow see the solved state and every solution is tested.
 
 Instructors: run this after any change, and on each OS before the workshop.
 
@@ -7,6 +11,7 @@ Instructors: run this after any change, and on each OS before the workshop.
 """
 
 import pathlib
+import re
 import shutil
 import sys
 import time
@@ -24,12 +29,26 @@ def notebooks(filters):
     return [p for p in paths if not filters or any(f in str(p.relative_to(ROOT)) for f in filters)]
 
 
+def with_solutions(nb):
+    """Insert a code cell with the solution after every "solution" markdown cell."""
+    cells = []
+    for cell in nb.cells:
+        cells.append(cell)
+        if cell.cell_type == "markdown" and "solution" in cell.metadata.get("tags", []):
+            match = re.search(r"```python\n(.*?)\n```", cell.source, re.DOTALL)
+            if not match:
+                raise ValueError(f"solution cell {cell.get('id')} has no ```python block")
+            cells.append(nbformat.v4.new_code_cell(match.group(1)))
+    nb.cells = cells
+    return nb
+
+
 def main(filters):
     # Module 4 creates this folder; remove it so the exercise runs cleanly.
     shutil.rmtree(ROOT / "my_widgets" / "my_first_widget", ignore_errors=True)
     failures = []
     for path in notebooks(filters):
-        nb = nbformat.read(path, as_version=4)
+        nb = with_solutions(nbformat.read(path, as_version=4))
         start = time.perf_counter()
         try:
             NotebookClient(nb, timeout=300, kernel_name="python3",

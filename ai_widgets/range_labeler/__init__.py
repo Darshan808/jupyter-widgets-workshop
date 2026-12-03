@@ -1,12 +1,12 @@
 """RangeLabeler: mark labelled time ranges on a 1-D signal, get them in pandas.
 
-    from workshop.range_labeler import RangeLabeler
+    from ai_widgets.range_labeler import RangeLabeler
     w = RangeLabeler(y, t=t, labels=["seizure", "artifact"])
     w                      # pick a label, drag across the plot
     w.ranges_df            # -> DataFrame: start, end, label, duration
     w.mask("artifact")     # -> boolean array over t, True inside ranges
 
-This is the reviewed and fixed version of the AI draft in ai/draft_widget/.
+Written by an AI assistant from the prompt in ai_widgets/README.md.
 """
 
 import pathlib

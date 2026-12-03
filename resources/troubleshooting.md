@@ -18,12 +18,17 @@ On **JupyterHub**, ask an administrator to install `anywidget` and
 `ipywidgets` in the server image once. After that, any anywidget-based package
 works when users install it in their own kernel.
 
+## Widget do not render, console says "Multiple versions of X detected"
+
+Just reload the browser!
+
 ## Slider works, but a custom widget is blank
 
 Open the browser console (F12, then the Console tab) and read the red error.
 
 - `Failed to fetch dynamically imported module: https://...`: the widget loads
-  code from the internet (stations D, F, G). Check your network.
+  code from the internet (the Altair, ipyaladin and vizarr notebooks in
+  `widgets_by_domain/`). Check your network.
 - An error in your own `widget.js`: the message and line number tell you where.
   Paste it to your AI assistant together with the code.
 
@@ -35,7 +40,9 @@ Console). Write to an `ipywidgets.Output` widget instead (Module 1).
 ## I change the widget in the browser, but Python does not see it
 
 Your JavaScript calls `model.set(...)` without `model.save_changes()`, or it
-changes an array in place. See checklist items A1 and A2 in `ai/review_checklist.md`.
+changes an array in place (`list.push(...)`) instead of setting a new one. The
+same goes for Python: assign a new list (`w.points = w.points + [p]`), because
+`w.points.append(p)` does not sync.
 
 ## Live reload (`ANYWIDGET_HMR=1`) does nothing
 
@@ -63,11 +70,3 @@ output.enable_custom_widget_manager()
 
 Install it: `python -m pip install hatchling`. The workshop builds without
 isolation so that it works offline, which needs hatchling in the environment.
-
-## Installation fails with no internet
-
-Ask a mentor for the USB wheelhouse, then:
-
-```bash
-python -m pip install --no-index --find-links <usb>/wheelhouse/<your-system> -r requirements.txt
-```

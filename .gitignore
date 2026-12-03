@@ -10,3 +10,6 @@ build/
 *.egg-info/
 my_widgets/*/
 !my_widgets/__init__.py
+
+# Image data: stream it (see widgets_by_domain/microscopy_vizarr.ipynb), never commit it
+*.zarr

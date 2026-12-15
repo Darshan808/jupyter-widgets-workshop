@@ -13,7 +13,7 @@ Is it maintained?
 | Widget | What it does | Tested |
 |---|---|---|
 | [Plotly `FigureWidget`](https://plotly.com/python/figurewidget/) | Interactive Plotly figures; lasso and box selection callbacks | Yes (Module 3) |
-| [Altair `JupyterChart`](https://altair-viz.github.io/user_guide/jupyter_chart.html) | Altair charts whose selections come back to Python | Yes (Module 3 tour) |
+| [Altair `JupyterChart`](https://altair-viz.github.io/user_guide/interactions/jupyter_chart.html) | Altair charts whose selections come back to Python | Yes (Module 3 tour) |
 | [ipympl](https://matplotlib.org/ipympl/) | Interactive Matplotlib; works with `LassoSelector`, `SpanSelector` | |
 | [bqplot](https://bqplot.github.io/bqplot/) | Grammar-of-graphics plots built on ipywidgets, with selectors | |
 | [Mosaic (mosaic-widget)](https://github.com/uwdata/mosaic) | Linked views over large data with DuckDB | |

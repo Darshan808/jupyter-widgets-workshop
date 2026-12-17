@@ -12,6 +12,8 @@ import zipfile
 _ROOT = pathlib.Path(__file__).resolve().parent.parent
 _TEMPLATE = _ROOT / "template" / "widget-package"
 _TEXT_SUFFIXES = {".py", ".toml", ".md", ".yml", ".yaml", ".txt", ""}
+# JupyterLab and Python leave these behind; they must never end up in a package.
+_JUNK = shutil.ignore_patterns("__pycache__", "*.pyc", ".ipynb_checkpoints")
 
 
 def make_package(widget_dir, dist_name, description, author="Your Name",
@@ -35,7 +37,7 @@ def make_package(widget_dir, dist_name, description, author="Your Name",
         if not overwrite:
             raise FileExistsError(f"{project} exists (pass overwrite=True to replace it)")
         shutil.rmtree(project)
-    shutil.copytree(_TEMPLATE, project)
+    shutil.copytree(_TEMPLATE, project, ignore=_JUNK)
 
     values = {
         "{{dist_name}}": dist_name,
@@ -58,8 +60,7 @@ def make_package(widget_dir, dist_name, description, author="Your Name",
         encoding="utf-8",
     )
     (project / "src" / "README.txt").unlink(missing_ok=True)
-    shutil.copytree(widget_dir, project / "src" / module,
-                    ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".ipynb_checkpoints"))
+    shutil.copytree(widget_dir, project / "src" / module, ignore=_JUNK)
     return project
 
 
